@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Study Assistant</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px 15px;
+}
+.container {
+  max-width: 500px;
+  margin: 60px auto;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 18px;
+}
+h1 { color: #60a5fa; }
+input {
+  width: 90%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+}
+button {
+  padding: 13px 25px;
+  margin-top: 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🤖 AI Study Assistant</h1>
+  <p>Your personal study partner</p>
+  <input id="question" placeholder="Ask your study question...">
+  <br>
+  <button onclick="ask()">Ask Question</button>
+  <p id="answer">Your answer will appear here.</p>
+</div>
+<script>
+function ask() {
+  let q = document.getElementById("question").value;
+  document.getElementById("answer").innerText =
+    q ? "Your question: " + q + "\nAI connection will be added soon!" :
+    "Please enter a question.";
+}
+</script>
+</body>
+</html>
