@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,54 +6,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Study Assistant</title>
 <style>
-body {
-  background: #101827;
-  color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 30px 15px;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#0b1020;color:white;
 }
-.container {
-  max-width: 500px;
-  margin: 60px auto;
-  background: #1e293b;
-  padding: 25px;
-  border-radius: 18px;
+header{
+ padding:22px;text-align:center;
+ background:#151d35;
+ border-bottom:1px solid #293653;
 }
-h1 { color: #60a5fa; }
-input {
-  width: 90%;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
+header h1{color:#72a7ff;margin:0}
+header p{color:#b5c2db}
+main{max-width:750px;margin:35px auto;padding:20px}
+.card{
+ background:#151d35;padding:25px;
+ border-radius:18px;
+ border:1px solid #293653;
 }
-button {
-  padding: 13px 25px;
-  margin-top: 15px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
+h2{color:#8db8ff}
+textarea{
+ width:100%;height:120px;padding:15px;
+ border-radius:12px;border:1px solid #52658b;
+ background:#0b1020;color:white;font-size:16px;
+ resize:vertical;
 }
+button{
+ background:#3979ed;color:white;
+ border:0;padding:13px 22px;
+ border-radius:10px;font-size:16px;
+ cursor:pointer;margin-top:12px;
+}
+button:hover{background:#245cc0}
+#answer{
+ margin-top:22px;padding:18px;
+ background:#0b1020;border-radius:12px;
+ line-height:1.7;white-space:pre-wrap;
+}
+footer{text-align:center;color:#8998b5;padding:25px}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>🤖 AI Study Assistant</h1>
-  <p>Your personal study partner</p>
-  <input id="question" placeholder="Ask your study question...">
-  <br>
-  <button onclick="ask()">Ask Question</button>
-  <p id="answer">Your answer will appear here.</p>
+<header>
+<h1>🎓 AI Study Assistant</h1>
+<p>Your smart learning partner</p>
+</header>
+
+<main>
+<div class="card">
+<h2>🤖 Ask Your Study Question</h2>
+<p>Enter any question and get help with your studies.</p>
+
+<textarea id="question"
+placeholder="Type your question here..."></textarea>
+
+<button onclick="askQuestion()">Get Answer</button>
+
+<div id="answer">Your answer will appear here.</div>
 </div>
+</main>
+
+<footer>Made for Students ❤️ | AI Study Assistant</footer>
+
 <script>
-function ask() {
-  let q = document.getElementById("question").value;
-  document.getElementById("answer").innerText =
-    q ? "Your question: " + q + "\nAI connection will be added soon!" :
-    "Please enter a question.";
+function askQuestion(){
+ const q=document.getElementById("question").value.trim();
+ const answer=document.getElementById("answer");
+
+ if(!q){
+  answer.innerText="Please enter a question first.";
+  return;
+ }
+
+ answer.innerText=
+ "Your question: "+q+
+ "\n\nThe AI assistant connection is not configured yet. "+
+ "Next, we will connect a secure AI backend to generate real answers.";
 }
 </script>
 </body>
 </html>
-{
